@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário Eletrônico - ClínicaSaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar (Simplified for prontuário view) -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <a href="pacientes.html" class="flex items-center text-gray-600 hover:text-gray-900">
+                    <i class="fas fa-arrow-left mr-3"></i>
+                    <span class="text-sm font-medium">Voltar para Pacientes</span>
+                </a>
+            </div>
+
+            <!-- Patient Info -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="text-center">
+                    <img src="https://ui-avatars.com/api/?name=Maria+Santos&background=E0E7FF&color=4F46E5" alt="Paciente" class="w-20 h-20 rounded-full mx-auto mb-3">
+                    <h2 class="text-lg font-semibold text-gray-900">Maria Santos</h2>
+                    <p class="text-sm text-gray-500">48 anos, Feminino</p>
+                    <div class="mt-3 pt-3 border-t border-gray-200">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-gray-600">CPF:</span>
+                            <span class="font-medium">123.456.789-00</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-600">Tipo Sanguíneo:</span>
+                            <span class="font-medium">A+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex-1 p-4 space-y-1">
+                <a href="#historico" class="flex items-center space-x-3 px-4 py-3 text-blue-600 bg-blue-50 rounded-lg">
+                    <i class="fas fa-history w-5"></i>
+                    <span class="font-medium">Histórico</span>
+                </a>
+                <a href="#anamnese" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <i class="fas fa-notes-medical w-5"></i>
+                    <span class="font-medium">Anamnese</span>
+                </a>
+                <a href="#exames" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <i class="fas fa-file-medical w-5"></i>
+                    <span class="font-medium">Exames</span>
+                </a>
+                <a href="#prescricoes" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <i class="fas fa-prescription w-5"></i>
+                    <span class="font-medium">Prescrições</span>
+                </a>
+                <a href="#atestados" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <i class="fas fa-file-alt w-5"></i>
+                    <span class="font-medium">Atestados</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-200">
+                <button class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                    <i class="fas fa-plus mr-2"></i>Nova Consulta
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Prontuário Eletrônico</h1>
+                        <p class="text-sm text-gray-500">Histórico médico completo do paciente</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-print mr-2"></i>Imprimir
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-download mr-2"></i>Exportar PDF
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Prontuário Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                
+                <!-- Alerts -->
+                <div class="mb-6 space-y-3">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start">
+                        <i class="fas fa-exclamation-triangle text-red-600 mt-1 mr-3"></i>
+                        <div>
+                            <p class="text-sm font-medium text-red-900">Alergias Conhecidas</p>
+                            <p class="text-sm text-red-700">Penicilina, Dipirona</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline of Consultations -->
+                <div class="space-y-6">
+                    
+                    <!-- Consultation Entry -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-stethoscope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Consulta de Retorno - Cardiologia</h3>
+                                    <p class="text-sm text-gray-500">15 de Dezembro de 2025 às 09:00</p>
+                                    <p class="text-sm text-gray-600 mt-1">Dr. João Silva - CRM 12345-SP</p>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            
+                            <!-- Queixa Principal -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Queixa Principal</h4>
+                                <p class="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                    Paciente relata dores no peito ao realizar esforços físicos moderados. Refere que os sintomas iniciaram há aproximadamente 2 semanas.
+                                </p>
+                            </div>
+
+                            <!-- Anamnese -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Anamnese</h4>
+                                <p class="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                    HDA: Paciente hipertensa em tratamento há 5 anos. Nega diabetes. Antecedente familiar de doença coronariana (pai com IAM aos 60 anos).
+                                </p>
+                            </div>
+
+                            <!-- Exame Físico -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Exame Físico</h4>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <div class="bg-gray-50 p-3 rounded-lg">
+                                        <p class="text-xs text-gray-500">PA</p>
+                                        <p class="text-sm font-semibold text-gray-900">140/90 mmHg</p>
+                                    </div>
+                                    <div class="bg-gray-50 p-3 rounded-lg">
+                                        <p class="text-xs text-gray-500">FC</p>
+                                        <p class="text-sm font-semibold text-gray-900">78 bpm</p>
+                                    </div>
+                                    <div class="bg-gray-50 p-3 rounded-lg">
+                                        <p class="text-xs text-gray-500">Temp</p>
+                                        <p class="text-sm font-semibold text-gray-900">36.5°C</p>
+                                    </div>
+                                    <div class="bg-gray-50 p-3 rounded-lg">
+                                        <p class="text-xs text-gray-500">SpO2</p>
+                                        <p class="text-sm font-semibold text-gray-900">98%</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Diagnóstico -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Hipótese Diagnóstica</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800">
+                                        CID I25.1 - Doença Aterosclerótica do Coração
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Conduta -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Conduta</h4>
+                                <p class="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                    Solicitado ECG, Teste Ergométrico e Ecocardiograma. Ajustado medicação anti-hipertensiva. Orientações sobre dieta e atividade física.
+                                </p>
+                            </div>
+
+                            <!-- Attachments -->
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Anexos</h4>
+                                <div class="flex flex-wrap gap-3">
+                                    <div class="flex items-center space-x-2 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 cursor-pointer">
+                                        <i class="fas fa-file-pdf text-red-600"></i>
+                                        <span class="text-sm text-gray-700">ECG_15-12-2025.pdf</span>
+                                        <i class="fas fa-download text-gray-400 text-xs"></i>
+                                    </div>
+                                    <div class="flex items-center space-x-2 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 cursor-pointer">
+                                        <i class="fas fa-file-pdf text-red-600"></i>
+                                        <span class="text-sm text-gray-700">Receita_15-12-2025.pdf</span>
+                                        <i class="fas fa-download text-gray-400 text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Previous Consultation -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-stethoscope text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Consulta Inicial - Cardiologia</h3>
+                                    <p class="text-sm text-gray-500">10 de Novembro de 2025 às 10:30</p>
+                                    <p class="text-sm text-gray-600 mt-1">Dr. João Silva - CRM 12345-SP</p>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Resumo</h4>
+                                <p class="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                    Primeira consulta cardiológica. Paciente sem queixas ativas. Avaliação de rotina e controle de hipertensão arterial.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add New Record Button -->
+                    <button id="newRecordBtn" class="w-full py-4 border-2 border-dashed border-gray-300 rounded-xl text-gray-500 hover:border-blue-500 hover:text-blue-600 transition">
+                        <i class="fas fa-plus mr-2"></i>Adicionar Nova Consulta
+                    </button>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- New Record Modal -->
+    <div id="recordModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-semibold text-gray-900">Nova Consulta - Maria Santos</h2>
+                    <button id="closeRecordModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="recordForm" class="space-y-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Data da Consulta *</label>
+                            <input type="date" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Horário *</label>
+                            <input type="time" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Queixa Principal *</label>
+                        <textarea rows="2" required placeholder="Descreva a queixa principal do paciente..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Anamnese *</label>
+                        <textarea rows="4" required placeholder="História da doença atual, antecedentes..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Exame Físico</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                            <input type="text" placeholder="PA: 120/80" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" placeholder="FC: 72 bpm" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" placeholder="Temp: 36.5°C" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" placeholder="SpO2: 98%" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <textarea rows="3" placeholder="Descrição detalhada do exame físico..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Hipótese Diagnóstica</label>
+                        <input type="text" placeholder="Ex: CID I10 - Hipertensão essencial" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Conduta e Prescrição</label>
+                        <textarea rows="4" placeholder="Medicações prescritas, exames solicitados, orientações..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Anexar Exames</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-500 cursor-pointer transition">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                            <p class="text-sm text-gray-600">Clique ou arraste arquivos para anexar</p>
+                            <input type="file" multiple class="hidden" accept=".pdf,.jpg,.png">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-3 pt-4 border-t">
+                        <button type="button" id="cancelRecordBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                            Salvar Consulta
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Open/Close Modal
+        document.getElementById('newRecordBtn')?.addEventListener('click', () => {
+            document.getElementById('recordModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('closeRecordModal')?.addEventListener('click', () => {
+            document.getElementById('recordModal').classList.add('hidden');
+        });
+        
+        document.getElementById('cancelRecordBtn')?.addEventListener('click', () => {
+            document.getElementById('recordModal').classList.add('hidden');
+        });
+    </script>
+    <script src="js/prontuario.js"></script>
+</body>
+</html>

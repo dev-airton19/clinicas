@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicina - ClínicaSaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/auth-financeiro.js"></script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            protectFinancialLinks();
+        });
+    </script>
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">ClínicaSaaS</h1>
+                        <p class="text-xs text-gray-500">Gestão Médica</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-1">
+                <a href="index.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-chart-line w-5"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="agenda.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-calendar-alt w-5"></i>
+                    <span class="font-medium">Agenda</span>
+                </a>
+                <a href="pacientes.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-users w-5"></i>
+                    <span class="font-medium">Pacientes</span>
+                </a>
+                <a href="telemedicina.html" class="flex items-center space-x-3 px-4 py-3 text-blue-600 bg-blue-50 rounded-lg transition">
+                    <i class="fas fa-video w-5"></i>
+                    <span class="font-medium">Telemedicina</span>
+                </a>
+                <a href="configuracoes.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-cog w-5"></i>
+                    <span class="font-medium">Configurações</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center space-x-3 px-4 py-3">
+                    <img src="https://ui-avatars.com/api/?name=Dr+Silva&background=3B82F6&color=fff" alt="Avatar" class="w-10 h-10 rounded-full">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">Dr. João Silva</p>
+                        <p class="text-xs text-gray-500">Cardiologista</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Telemedicina</h1>
+                        <p class="text-sm text-gray-500">Consultas online por videochamada</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex items-center px-3 py-2 bg-green-100 text-green-700 rounded-lg">
+                            <div class="w-2 h-2 bg-green-600 rounded-full mr-2 animate-pulse"></div>
+                            <span class="text-sm font-medium">Online</span>
+                        </div>
+                        <button id="startCallBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                            <i class="fas fa-video mr-2"></i>Iniciar Chamada
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Telemedicine Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Video Area -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Main Video -->
+                        <div class="bg-gray-900 rounded-xl shadow-sm overflow-hidden" style="height: 500px;">
+                            <div class="h-full flex items-center justify-center relative">
+                                <div class="text-center">
+                                    <div class="w-32 h-32 bg-gray-800 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                        <i class="fas fa-video-slash text-gray-600 text-5xl"></i>
+                                    </div>
+                                    <p class="text-gray-400 text-lg mb-2">Aguardando chamada...</p>
+                                    <p class="text-gray-500 text-sm">Sua próxima consulta online é às 14:00</p>
+                                </div>
+
+                                <!-- Self Video (Picture-in-Picture) -->
+                                <div class="absolute top-4 right-4 w-48 h-36 bg-gray-800 rounded-lg overflow-hidden border-2 border-gray-700">
+                                    <div class="h-full flex items-center justify-center">
+                                        <i class="fas fa-user text-gray-600 text-3xl"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Controls -->
+                                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2">
+                                    <div class="flex items-center space-x-3 bg-gray-800 rounded-full px-6 py-3">
+                                        <button class="w-12 h-12 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center transition">
+                                            <i class="fas fa-microphone text-white"></i>
+                                        </button>
+                                        <button class="w-12 h-12 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center transition">
+                                            <i class="fas fa-video text-white"></i>
+                                        </button>
+                                        <button class="w-12 h-12 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition">
+                                            <i class="fas fa-phone-slash text-white"></i>
+                                        </button>
+                                        <button class="w-12 h-12 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center transition">
+                                            <i class="fas fa-desktop text-white"></i>
+                                        </button>
+                                        <button class="w-12 h-12 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center transition">
+                                            <i class="fas fa-ellipsis-v text-white"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Patient Info -->
+                        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Informações do Paciente</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <p class="text-xs text-gray-500 mb-1">Nome</p>
+                                    <p class="text-sm font-medium text-gray-900">Ana Costa</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 mb-1">Idade</p>
+                                    <p class="text-sm font-medium text-gray-900">52 anos</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 mb-1">Tipo Sanguíneo</p>
+                                    <p class="text-sm font-medium text-gray-900">O+</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <button onclick="window.location.href='prontuario.html'" class="w-full px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-100 transition">
+                                    <i class="fas fa-file-medical mr-2"></i>Abrir Prontuário Completo
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        
+                        <!-- Upcoming Online Consultations -->
+                        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Consultas Hoje</h3>
+                            <div class="space-y-3">
+                                
+                                <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <p class="text-sm font-medium text-gray-900">Ana Costa</p>
+                                        <span class="text-xs font-semibold text-blue-600">14:00</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mb-2">Consulta de Retorno</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-circle text-xs mr-1"></i> Confirmado
+                                        </span>
+                                        <button class="text-blue-600 hover:text-blue-700 text-xs font-medium">
+                                            Iniciar <i class="fas fa-video ml-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <p class="text-sm font-medium text-gray-900">Pedro Oliveira</p>
+                                        <span class="text-xs font-semibold text-gray-600">16:00</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mb-2">Primeira Consulta</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                            Agendado
+                                        </span>
+                                        <button class="text-gray-600 hover:text-gray-700 text-xs font-medium">
+                                            Ver detalhes
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Call History -->
+                        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Histórico de Chamadas</h3>
+                            <div class="space-y-3">
+                                
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-phone text-green-600 text-xs"></i>
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <p class="text-sm text-gray-900">Maria Santos</p>
+                                        <p class="text-xs text-gray-500">Ontem às 09:00 • 28 min</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-phone text-green-600 text-xs"></i>
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <p class="text-sm text-gray-900">Carlos Lima</p>
+                                        <p class="text-xs text-gray-500">02/01 às 14:30 • 35 min</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-phone-slash text-red-600 text-xs"></i>
+                                    </div>
+                                    <div class="ml-3 flex-1">
+                                        <p class="text-sm text-gray-900">João Pedro</p>
+                                        <p class="text-xs text-gray-500">30/12 às 10:00 • Não atendida</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Estatísticas</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-gray-600">Consultas Online</span>
+                                        <span class="text-sm font-semibold text-gray-900">24 este mês</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-gray-600">Tempo Médio</span>
+                                        <span class="text-sm font-semibold text-gray-900">32 minutos</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-gray-600">Taxa de Conclusão</span>
+                                        <span class="text-sm font-semibold text-gray-900">96%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-600 h-2 rounded-full" style="width: 96%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Configurações</h3>
+                            <div class="space-y-2">
+                                <button class="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition text-left">
+                                    <i class="fas fa-cog mr-2"></i>Configurar Câmera
+                                </button>
+                                <button class="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition text-left">
+                                    <i class="fas fa-microphone mr-2"></i>Configurar Microfone
+                                </button>
+                                <button class="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition text-left">
+                                    <i class="fas fa-volume-up mr-2"></i>Testar Áudio
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/telemedicina.js"></script>
+</body>
+</html>

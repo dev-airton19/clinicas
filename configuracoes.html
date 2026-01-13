@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - ClínicaSaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/auth-financeiro.js"></script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            protectFinancialLinks();
+        });
+    </script>
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">ClínicaSaaS</h1>
+                        <p class="text-xs text-gray-500">Gestão Médica</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-1">
+                <a href="index.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-chart-line w-5"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="agenda.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-calendar-alt w-5"></i>
+                    <span class="font-medium">Agenda</span>
+                </a>
+                <a href="pacientes.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-users w-5"></i>
+                    <span class="font-medium">Pacientes</span>
+                </a>
+                <a href="telemedicina.html" class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition">
+                    <i class="fas fa-video w-5"></i>
+                    <span class="font-medium">Telemedicina</span>
+                </a>
+                <a href="configuracoes.html" class="flex items-center space-x-3 px-4 py-3 text-blue-600 bg-blue-50 rounded-lg transition">
+                    <i class="fas fa-cog w-5"></i>
+                    <span class="font-medium">Configurações</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center space-x-3 px-4 py-3">
+                    <img src="https://ui-avatars.com/api/?name=Dr+Silva&background=3B82F6&color=fff" alt="Avatar" class="w-10 h-10 rounded-full">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">Dr. João Silva</p>
+                        <p class="text-xs text-gray-500">Cardiologista</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Configurações</h1>
+                        <p class="text-sm text-gray-500">Gerencie preferências e configurações da conta</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                
+                <div class="max-w-4xl mx-auto space-y-6">
+                    
+                    <!-- Profile Settings -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-6">Perfil</h2>
+                        <div class="space-y-6">
+                            
+                            <div class="flex items-center space-x-6">
+                                <img src="https://ui-avatars.com/api/?name=Dr+Silva&background=3B82F6&color=fff" alt="Avatar" class="w-24 h-24 rounded-full">
+                                <div>
+                                    <button class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-sm font-medium hover:bg-blue-100 transition mb-2">
+                                        Alterar Foto
+                                    </button>
+                                    <p class="text-xs text-gray-500">JPG, PNG ou GIF. Máximo 2MB.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                                    <input type="text" value="Dr. João Silva" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">CRM</label>
+                                    <input type="text" value="12345-SP" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Especialidade</label>
+                                    <input type="text" value="Cardiologista" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                                    <input type="tel" value="(11) 98765-4321" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">E-mail</label>
+                                    <input type="email" value="joao.silva@clinica.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                                    Salvar Alterações
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinic Settings -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-6">Dados da Clínica</h2>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome da Clínica</label>
+                                    <input type="text" value="Clínica Coração Saudável" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">CNPJ</label>
+                                    <input type="text" value="12.345.678/0001-90" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Endereço</label>
+                                <input type="text" value="Av. Paulista, 1234 - São Paulo, SP" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="flex justify-end">
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition">
+                                    Salvar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-6">Notificações</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Lembretes de Consulta</p>
+                                    <p class="text-xs text-gray-500">Receber notificações 1h antes das consultas</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Notificações via WhatsApp</p>
+                                    <p class="text-xs text-gray-500">Enviar confirmações automáticas por WhatsApp</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">E-mail de Relatórios</p>
+                                    <p class="text-xs text-gray-500">Receber relatórios financeiros mensais</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Novidades e Atualizações</p>
+                                    <p class="text-xs text-gray-500">Informações sobre novos recursos</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-6">Segurança</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <button class="w-full flex items-center justify-between px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition text-left">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Alterar Senha</p>
+                                        <p class="text-xs text-gray-500">Última alteração há 3 meses</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400"></i>
+                                </button>
+                            </div>
+                            <div>
+                                <button class="w-full flex items-center justify-between px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition text-left">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Autenticação em Dois Fatores</p>
+                                        <p class="text-xs text-gray-500">Adicione uma camada extra de segurança</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400"></i>
+                                </button>
+                            </div>
+                            <div>
+                                <button class="w-full flex items-center justify-between px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition text-left">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Sessões Ativas</p>
+                                        <p class="text-xs text-gray-500">Gerencie dispositivos conectados</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscription -->
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl shadow-sm p-6 text-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold mb-1">Plano Pro</h3>
+                                <p class="text-blue-200 text-sm">Renovação em 15 de Fevereiro de 2026</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold">R$ 299</p>
+                                <p class="text-blue-200 text-sm">/mês</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Agendamentos ilimitados</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Telemedicina incluída</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Suporte prioritário 24/7</span>
+                            </div>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition">
+                            Fazer Upgrade
+                        </button>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="bg-white rounded-xl shadow-sm border border-red-200 p-6">
+                        <h2 class="text-lg font-semibold text-red-600 mb-4">Zona de Perigo</h2>
+                        <div class="space-y-3">
+                            <button class="w-full px-4 py-2 border border-red-300 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 transition text-left">
+                                Exportar Todos os Dados
+                            </button>
+                            <button class="w-full px-4 py-2 border border-red-300 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 transition text-left">
+                                Desativar Conta Temporariamente
+                            </button>
+                            <button class="w-full px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition">
+                                Excluir Conta Permanentemente
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/configuracoes.js"></script>
+</body>
+</html>
